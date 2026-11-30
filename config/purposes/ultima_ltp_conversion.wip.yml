@@ -16,6 +16,8 @@ ULTP DNA Norm:
         - RVIG Lib PCR XP
         - LBB Lib PCR-XP
         - LBB Lib PCR-XP Norm
+        - LRC GEM-X 5p GE PCR 2XP
+        - LRC GEM-X 5p CITE Lib PCR-XP
         - Library Stock Plate
       request_type_keys:
         - limber_ultima_ltp_conversion
