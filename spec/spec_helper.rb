@@ -165,7 +165,6 @@ RSpec.configure do |config|
     Rake::Task['assets:precompile'].invoke
 
     FactoryBot.find_definitions
-    Settings.robots = {}
     Settings.transfer_templates = {
       'Custom pooling' => 'custom-pooling',
       'Pool wells based on submission' => 'custom-transfer-template',
@@ -195,6 +194,7 @@ RSpec.configure do |config|
     end
 
     # Wipe out existing purposes
+    Settings.robots = {}
     Settings.purposes = {}
     Settings.pipelines = PipelineList.new
     Settings.poolings = {}
