@@ -348,6 +348,8 @@ RSpec.describe ExportsController, type: :controller do
   end
 
   context 'with multiple ancestor plates' do
+    render_views
+
     # Set up three ancestor plates for this test.
     # example_ancestor_purpose is the purpose of the ancestor plates.
     # The purpose name is used for ancestor_purpose in the exports configuration fixture.
