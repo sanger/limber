@@ -5587,4 +5587,48 @@ ROBOT_CONFIG =
         }
       }
     )
+
+    # AmpSeqQC Bed Verifications
+    # AQC Norm to AQC PCR
+    # Transfers up to 4 x 96 source plates into the 384 destination
+    custom_robot(
+      'mosquito-aqc-norm-to-aqc-pcr',
+      name: 'Mosquito AQC Norm => AQC PCR',
+      require_robot: true,
+      beds: {
+        bed(1).barcode => {
+          purpose: ['AQC Norm'],
+          states: ['passed'],
+          child: bed(5).barcode,
+          label: 'Bed 1'
+        },
+        bed(2).barcode => {
+          purpose: ['AQC Norm'],
+          states: ['passed'],
+          child: bed(5).barcode,
+          label: 'Bed 2'
+        },
+        bed(3).barcode => {
+          purpose: ['AQC Norm'],
+          states: ['passed'],
+          child: bed(5).barcode,
+          label: 'Bed 3'
+        },
+        bed(4).barcode => {
+          purpose: ['AQC Norm'],
+          states: ['passed'],
+          child: bed(5).barcode,
+          label: 'Bed 4'
+        },
+        bed(5).barcode => {
+          purpose: 'AQC PCR',
+          states: ['pending'],
+          label: 'Bed 5',
+          parents: [bed(1).barcode, bed(2).barcode, bed(3).barcode, bed(4).barcode],
+          target_state: 'passed'
+        }
+      },
+      destination_bed: bed(5).barcode,
+      class: 'Robots::QuadrantRobot'
+    )
   end
