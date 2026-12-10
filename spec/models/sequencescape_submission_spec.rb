@@ -116,6 +116,19 @@ RSpec.describe SequencescapeSubmission do
         obj = described_class.new(attributes.merge(extra_barcodes: %w[1234 5678]))
         expect(obj.asset_groups_for_orders_creation.first[:asset_uuids].count).to eq(obj.assets.count + 8)
       end
+
+      it 'preserves explicit autodetection settings when adding extra assets' do
+        obj = described_class.new(
+          attributes.except(:assets).merge(
+            asset_groups: [{ asset_uuids: asset_uuids, autodetect_projects: false }],
+            extra_barcodes: %w[1234 5678]
+          )
+        )
+
+        expect(obj.asset_groups_for_orders_creation.first).to include(
+          autodetect_studies: true, autodetect_projects: false
+        )
+      end
     end
   end
 

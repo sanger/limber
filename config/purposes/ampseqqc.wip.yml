@@ -4,10 +4,26 @@ AQC Norm:
   :asset_type: plate
   :input_plate: true
   :stock_plate: true
-  :cherrypickable_target: true
-  :presenter_class: Presenters::StockPlatePresenter
-  :creator_class: LabwareCreators::Uncreatable
   :size: 96
+  :cherrypickable_target: true
+  :creator_class: LabwareCreators::Uncreatable
+  :presenter_class: Presenters::SubmissionPlatePresenterForAmpSeqQC
+  :submission_options:
+    Limber-Htp - AmpSeqQC - Element Aviti sequencing:
+      template_name: 'Limber-Htp - AmpSeqQC - Element Aviti sequencing - Automated'
+      request_options:
+        library_type: 'AmpSeqQC'
+        read_length: 150
+        fragment_size_required_from: '50'
+        fragment_size_required_to: '800'
+        percent_phix_requested: 0
+      allowed_extra_barcodes: false
+      autodetect_studies: true
+      autodetect_projects: false
+  :submission_options_common:
+    default_primer_panel_name: LGC_geno96
+    flowcell_types: [LO, MO, HO]
+
 AQC PCR:
   :asset_type: plate
   :presenter_class: Presenters::PcrWithPrimerPanelPlatePresenter

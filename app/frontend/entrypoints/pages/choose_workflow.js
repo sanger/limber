@@ -2,6 +2,33 @@ import { disableEnterKeySubmit } from '@/javascript/lib/disable_enter_key_submit
 
 disableEnterKeySubmit('#choose_workflow_card', '#submission_forms')
 
+const submissionForms = document.querySelectorAll('#submission_forms form')
+// Shared selectors sit outside the workflow forms, so validate and copy their
+// values into the submitted form before project lookup can submit it.
+// Project id is different because it requires asynchronous lookup to check the ID
+// is a valid one. Primer panel and flowcell type are handled locally.
+const sharedSelections = [
+  ['primer_panel_name_global', '.primer-panel-name-hidden'],
+  ['requested_flowcell_type_global', '.requested-flowcell-type-hidden'],
+]
+
+submissionForms.forEach(function (form) {
+  form.addEventListener('submit', function (event) {
+    for (const [selectId, hiddenSelector] of sharedSelections) {
+      const select = document.getElementById(selectId)
+      const hidden = form.querySelector(hiddenSelector)
+      if (!select || !hidden) continue
+
+      if (select.disabled || !select.reportValidity()) {
+        event.preventDefault()
+        return
+      }
+
+      hidden.value = select.value
+    }
+  })
+})
+
 const globalInput = document.getElementById('project_cost_code_global')
 const resultDiv = document.getElementById('project_search_result')
 
@@ -88,8 +115,10 @@ if (globalInput && resultDiv) {
     triggerLookup()
   })
 
-  document.querySelectorAll('#submission_forms form').forEach(function (form) {
+  submissionForms.forEach(function (form) {
     form.addEventListener('submit', async function (event) {
+      if (event.defaultPrevented) return
+
       const projectCode = globalInput.value.trim()
 
       if (!projectCode) {
