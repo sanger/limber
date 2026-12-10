@@ -21,12 +21,49 @@
     </div>
   <% end %>
 
+  <% if presenter.collect_primer_panel? %>
+    <% panel_names = presenter.primer_panel_names %>
+    <% default_panel = presenter.default_primer_panel_name %>
+    <% selected_panel = panel_names.include?(default_panel) ? default_panel : '' %>
+    <div class="form-group row">
+      <label for="primer_panel_name_global" class="plate-label col-md-2 fw-bold text-nowrap">Primer panel</label>
+      <div class="col-md-12">
+        <%= select_tag 'primer_panel_name_global',
+                       options_for_select([['Choose a primer panel', '']] + panel_names, selected_panel),
+                       class: 'form-control',
+                       required: true, disabled: panel_names.empty? %>
+        <% if panel_names.empty? %>
+          <p class="text-danger">No primer panels are available</p>
+        <% end %>
+      </div>
+    </div>
+  <% end %>
+
+  <% if presenter.flowcell_types.any? %>
+    <div class="form-group row">
+      <label for="requested_flowcell_type_global" class="plate-label col-md-2 fw-bold text-nowrap">Flowcell type</label>
+      <div class="col-md-12">
+        <%= select_tag 'requested_flowcell_type_global',
+                       options_for_select([['Choose a flowcell type', '']] + presenter.flowcell_types, ''),
+                       class: 'form-control', required: true %>
+      </div>
+    </div>
+  <% end %>
+
   <div id="submission_forms">
     <% presenter.each_submission_option do |name, submission| %>
       <%= card do %>
         <%= form_for submission do |f| %>
           <%= f.fields_for('request_options') do |ro| %>
+            <% if presenter.collect_primer_panel? %>
+              <%= ro.hidden_field :primer_panel_name, id: nil, class: 'primer-panel-name-hidden' %>
+            <% end %>
+            <% if presenter.flowcell_types.any? %>
+              <%= ro.hidden_field :requested_flowcell_type, id: nil, class: 'requested-flowcell-type-hidden' %>
+            <% end %>
             <% submission.request_options.each do |k,v| %>
+              <% next if presenter.collect_primer_panel? && k.to_s == 'primer_panel_name' %>
+              <% next if presenter.flowcell_types.any? && k.to_s == 'requested_flowcell_type' %>
               <%= ro.hidden_field k, value: v %>
             <% end %>
           <% end %>
@@ -65,7 +102,8 @@
             <input type="hidden" name="sequencescape_submission[supplied_project_uuid]" class="supplied-project-uuid-hidden" />
           <% end %>
 
-          <%= submit_tag name, class: 'create-submission-button', disabled: presenter.disable_button_for_submission?(submission) %>
+          <%= submit_tag name, class: 'create-submission-button',
+                               disabled: presenter.disable_button_for_submission?(submission) || (presenter.collect_primer_panel? && panel_names.empty?) %>
         <% end %>
       <% end %>
     <% end %>

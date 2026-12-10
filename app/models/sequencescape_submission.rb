@@ -112,7 +112,16 @@ class SequencescapeSubmission
   def asset_groups_for_orders_creation
     return asset_groups unless (asset_groups.length == 1) && extra_barcodes
 
-    [{ asset_uuids: [assets, extra_assets].flatten.compact, autodetect_studies: true, autodetect_projects: true }]
+    # Preserve configured autodetection, including false, when combining extra assets;
+    # default to true when a flag was not supplied, as before.
+    asset_group = asset_groups.first
+    [
+      {
+        asset_uuids: [assets, extra_assets].flatten.compact,
+        autodetect_studies: asset_group.fetch(:autodetect_studies, true),
+        autodetect_projects: asset_group.fetch(:autodetect_projects, true)
+      }
+    ]
   end
 
   private

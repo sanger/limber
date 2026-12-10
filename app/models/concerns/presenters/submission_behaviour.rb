@@ -4,8 +4,9 @@
 module Presenters::SubmissionBehaviour
   def each_submission_option
     purpose_config.submission_options.each do |button_text, options|
-      submission_options = options.to_hash
-      submission_options[:asset_groups] = asset_groups
+      submission_options = options.to_hash.symbolize_keys
+      autodetection = submission_options.extract!(:autodetect_studies, :autodetect_projects)
+      submission_options[:asset_groups] = asset_groups_with_autodetection(autodetection)
       submission_options[:labware_barcode] = labware.labware_barcode.human
       yield button_text, SequencescapeSubmission.new(submission_options)
     end
@@ -25,6 +26,13 @@ module Presenters::SubmissionBehaviour
   end
 
   private
+
+  # Apply workflow-specific overrides to each group: Sequencescape expects these
+  # flags per asset group, not as attributes of SequencescapeSubmission.
+  # Merging preserves omitted defaults while allowing explicit false overrides.
+  def asset_groups_with_autodetection(autodetection)
+    asset_groups.map { |group| group.merge(autodetection) }
+  end
 
   def submittable_pipelines
     return [] if purpose_config[:presenter_class].is_a?(String)

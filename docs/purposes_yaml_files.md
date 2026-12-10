@@ -728,6 +728,10 @@ template_name: The name of the submission template to use.
 request_options: Valid request options hash to pass in to the submission, the
 exact keys required will depend on the submission template.
 
+For submissions built by a presenter, `autodetect_studies` and `autodetect_projects`
+are optional booleans at the workflow level, alongside `request_options`. They
+apply to each asset group and both default to `true` when omitted.
+
 This mirrors the same structure used by work completions.
 
 ```yaml
@@ -748,4 +752,18 @@ This mirrors the same structure used by work completions.
       fragment_size_required_from: '50'
       fragment_size_required_to: '800'
       primer_panel_name: nCoV-2019/V4.1alt
+```
+
+
+```yaml
+:submission_options_common:
+  default_primer_panel_name: Example panel
+```
+
+To require a shared flowcell selection, set `flowcell_types` to the permitted
+request option values. The user must choose one before submitting.
+
+```yaml
+:submission_options_common:
+  flowcell_types: [LO, MO, HO]
 ```

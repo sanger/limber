@@ -57,5 +57,29 @@ RSpec.describe SequencescapeSubmissionsController, type: :controller do
       post :create, params: request_parameters, session: { user_uuid: }
       expect(flash.notice).to eq(['Your submissions have been made and should be built shortly.'])
     end
+
+    context 'when a different primer panel is selected' do
+      let(:request_options) { super().merge('primer_panel_name' => 'Another panel') }
+
+      it 'passes the selected panel and other request options to the order' do
+        expect_order_creation
+        expect_submission_creation
+
+        post :create, params: request_parameters, session: { user_uuid: }
+        expect(flash.notice).to eq(['Your submissions have been made and should be built shortly.'])
+      end
+    end
+
+    context 'when a flowcell type is selected' do
+      let(:request_options) { super().merge('requested_flowcell_type' => 'MO') }
+
+      it 'passes the selected flowcell type to the order' do
+        expect_order_creation
+        expect_submission_creation
+
+        post :create, params: request_parameters, session: { user_uuid: }
+        expect(flash.notice).to eq(['Your submissions have been made and should be built shortly.'])
+      end
+    end
   end
 end
