@@ -5,14 +5,9 @@ AmpSeqQC:
     request_type_key: limber_ampseqqc
     library_type:
       - AmpSeqQC
-  # TODO: unsure where library pass is here?
-  library_pass: AQC PCR Tagged
+  library_pass: AQC PCR
   relationships:
     AQC Norm: AQC PCR
-    # NB. AQC PCR Tagged is a temporary stopgap for tagging
-    # It will be replaced once a combined quad stamping and tagging solution is created.
-    # TODO: remove AQC PCR Tagged
-    AQC PCR: AQC PCR Tagged
 # TODO: where does multiplexing start?
 AmpSeqQC MX:
   pipeline_group: AmpSeqQC
@@ -20,5 +15,5 @@ AmpSeqQC MX:
     request_type_key:
       - limber_multiplexing
   relationships:
-    AQC PCR Tagged: AQC Pool
+    AQC PCR: AQC Pool
     AQC Pool: AQC Pool XP

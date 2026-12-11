@@ -11,6 +11,7 @@
      data-acceptable-purposes="<%= @labware_creator.acceptable_purposes %>"
      data-request-type-keys="<%= @labware_creator.request_type_keys.to_json %>"
      data-require-active-library-requests="<%= @labware_creator.require_active_library_requests? %>"
+     <% if local_assigns[:tag_plate_scan_url] %>data-tag-plate-scan-url="<%= tag_plate_scan_url %>"<% end %>
      data-transfer-all-wells="<%= @labware_creator.transfer_all_wells? %>">
   <div class="spinner-dark">Loading...</div>
 </div>

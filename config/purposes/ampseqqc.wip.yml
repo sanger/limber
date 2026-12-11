@@ -11,17 +11,9 @@ AQC Norm:
 AQC PCR:
   :asset_type: plate
   :presenter_class: Presenters::PcrWithPrimerPanelPlatePresenter
-  :creator_class: LabwareCreators::QuadrantStampPrimerPanel
+  :creator_class: LabwareCreators::TaggedQuadrantStampPrimerPanel
   :size: 384
   :label_template: plate_6mm_double
-# NB. This plate is a temporary stopgap plate to accommodate tagging
-# It will be replaced once a combined quad stamping and tagging solution is created.
-AQC PCR Tagged:
-  :asset_type: plate
-  :creator_class: LabwareCreators::TaggedPlate
-  :size: 384
-  :label_template: plate_6mm_double
-  # TODO: what should the tag layout templates be?
   :tag_layout_templates:
     - AQC384
 AQC Pool:

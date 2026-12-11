@@ -42,7 +42,14 @@
           :valid-transfers="validTransfers"
           @update:model-value="transfersCreatorObj = $event"
         />
-        <b-button :disabled="!valid" variant="success" @click="createPlate()"> Create </b-button>
+        <lb-tag-plate-scan
+          v-if="tagPlateScanUrl"
+          :url="tagPlateScanUrl"
+          :purpose-uuid="purposeUuid"
+          :source-uuids="tagPlateSourceUuids"
+          @change="tagPlateBarcode = $event"
+        />
+        <b-button :disabled="!valid || loading" variant="success" @click="createPlate()"> Create </b-button>
       </b-card>
     </lb-sidebar>
   </lb-page>
@@ -76,6 +83,7 @@ import PlateSummary from './PlateSummary.vue'
 import PrimerPanelFilter from './PrimerPanelFilter.vue'
 import RequestTypeFilter from './RequestTypeFilter.vue'
 import VolumeTransfers from './VolumeTransfers.vue'
+import TagPlateScan from './TagPlateScan.vue'
 import filterProps from './filterProps.js'
 import transfersCreatorsComponentsMap from './transfersCreatorsComponentsMap.js'
 
@@ -91,6 +99,7 @@ export default {
     'lb-request-type-filter': RequestTypeFilter,
     'lb-multi-stamp-transfers': MultiStampTransfers,
     'lb-volume-transfers': VolumeTransfers,
+    'lb-tag-plate-scan': TagPlateScan,
   },
   props: {
     // Sequencescape API V2 URL
@@ -101,6 +110,7 @@ export default {
 
     // Limber target Asset URL for posting the transfers
     targetUrl: { type: String, required: true },
+    tagPlateScanUrl: { type: String, default: '' },
 
     // Name of the requests filter configuration to use. Requests filters takes
     // an array of requests (requestsWithPlates) and return a filtered array
@@ -196,6 +206,7 @@ export default {
 
       // Message to be shown during loading screen
       progressMessage: '',
+      tagPlateBarcode: null,
     }
   },
   computed: {
@@ -230,8 +241,12 @@ export default {
         this.validTransfers.length > 0 && // We have at least one transfer
         this.excessTransfers.length === 0 && // No excess transfers
         this.duplicatedTransfers.length === 0 && // No duplicated transfers
-        this.transfersCreatorObj.isValid
+        this.transfersCreatorObj.isValid &&
+        (!this.tagPlateScanUrl || !!this.tagPlateBarcode)
       )
+    },
+    tagPlateSourceUuids() {
+      return [...new Set(this.validTransfers.map((transfer) => transfer.plateObj.plate.uuid))].sort().join(',')
     },
     validPlates() {
       return this.plates.filter((plate) => plate.state === 'valid')
@@ -350,6 +365,7 @@ export default {
           parent_uuid: this.validPlates[0].plate.uuid,
           purpose_uuid: this.purposeUuid,
           transfers: this.apiTransfers(),
+          ...(this.tagPlateScanUrl && { tag_plate_barcode: this.tagPlateBarcode }),
         },
       }
       this.$axios({
