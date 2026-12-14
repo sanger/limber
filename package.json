@@ -2,7 +2,7 @@
   "dependencies": {
     "@popperjs/core": "^2.0.0",
     "@rails/ujs": "^7.1.600",
-    "axios": "^1.21.1",
+    "axios": "^1.22.0",
     "bootstrap": "^5.3.9",
     "bootstrap-vue-next": "^0.26.28",
     "cytoscape": "^3.35.0",
@@ -29,7 +29,7 @@
     "eslint-config-prettier": "^8.10.0",
     "eslint-formatter-compact": "^9.0.1",
     "eslint-plugin-vue": "^9.33.0",
-    "globals": "^17.14.0",
+    "globals": "^17.15.0",
     "jsdom": "^24.1.2",
     "markdown-toc": "^1.2.0",
     "postcss": "^8.5.33",
