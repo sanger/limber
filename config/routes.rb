@@ -35,7 +35,9 @@ Rails.application.routes.draw do
     collection do
       get 'find_project_by_id', action: :find_project_by_id
     end
-    resources :child_plate_creations, controller: :plate_creation
+    resources :child_plate_creations, controller: :plate_creation do
+      post :scan_tag_plate, on: :collection
+    end
     resources :child_tube_creations, controller: :tube_creation
     resources :child_tube_rack_creations, controller: :tube_rack_creation
     resources :qc_files

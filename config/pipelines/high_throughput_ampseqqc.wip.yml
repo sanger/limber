@@ -1,0 +1,19 @@
+---
+AmpSeqQC:
+  pipeline_group: AmpSeqQC
+  filters:
+    request_type_key: limber_ampseqqc
+    library_type:
+      - AmpSeqQC
+  library_pass: AQC PCR
+  relationships:
+    AQC Norm: AQC PCR
+# TODO: where does multiplexing start?
+AmpSeqQC MX:
+  pipeline_group: AmpSeqQC
+  filters:
+    request_type_key:
+      - limber_multiplexing
+  relationships:
+    AQC PCR: AQC Pool
+    AQC Pool: AQC Pool XP
