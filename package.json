@@ -2,7 +2,7 @@
   "dependencies": {
     "@popperjs/core": "^2.0.0",
     "@rails/ujs": "^7.1.600",
-    "axios": "^1.21.1",
+    "axios": "^1.22.0",
     "bootstrap": "^5.3.9",
     "bootstrap-vue-next": "^0.26.28",
     "cytoscape": "^3.35.0",
@@ -13,7 +13,7 @@
     "pluralize": "^7.0.0",
     "tiny-emitter": "^2.1.0",
     "unique-slug": "^2.0.0",
-    "vue": "^3.5.45",
+    "vue": "^3.5.47",
     "web-worker": "^1.5.0"
   },
   "devDependencies": {
@@ -29,7 +29,7 @@
     "eslint-config-prettier": "^8.10.0",
     "eslint-formatter-compact": "^9.0.1",
     "eslint-plugin-vue": "^9.33.0",
-    "globals": "^17.14.0",
+    "globals": "^17.15.0",
     "jsdom": "^24.1.2",
     "markdown-toc": "^1.2.0",
     "postcss": "^8.5.33",
@@ -37,7 +37,7 @@
     "postcss-import": "16.1.0",
     "postcss-nested": "^6.0.1",
     "postcss-preset-env": "^9.6.0",
-    "prettier": "^3.10.1",
+    "prettier": "^3.10.2",
     "sass": "^1.108.2",
     "typescript": "^4.6.3",
     "unplugin-vue-components": "^28.4.1",
