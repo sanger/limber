@@ -1,4 +1,4 @@
-FROM ruby:4.0.10-slim
+FROM ruby:4.1.0-slim
 
 # Major version of Node.js to install
 ARG nodeVersion=22
